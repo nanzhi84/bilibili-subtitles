@@ -1,0 +1,15 @@
+.local/
+outputs/
+.env
+.env.*
+*.log
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+.DS_Store
+Thumbs.db
+
+.idea/
+.vscode/

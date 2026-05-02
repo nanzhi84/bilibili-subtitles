@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bilibili Subtitles"
+  short_description: "Fetch Bilibili video subtitles"
+  default_prompt: "Use $bilibili-subtitles to fetch subtitles from a Bilibili video URL."
