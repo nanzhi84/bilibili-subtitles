@@ -1,4 +1,4 @@
 interface:
-  display_name: "Bilibili and X Capture"
-  short_description: "Fetch Bilibili subtitles and X posts"
-  default_prompt: "Use $bilibili-subtitles to fetch subtitles or capture X posts from browser-visible Network data."
+  display_name: "Network Capture"
+  short_description: "Capture browser-visible data"
+  default_prompt: "Use $network-capture to fetch Bilibili subtitles or capture X posts from browser-visible Network data."

@@ -1,13 +1,13 @@
 ---
-name: bilibili-subtitles
-description: Fetch Bilibili video subtitles and capture X posts from browser-visible Network data. Use when Codex needs to extract subtitles for a Bilibili BV/video URL, diagnose missing Bilibili subtitles, replay a Network-captured Bilibili or X request, capture one X post, or capture a small batch of X posts from URLs/IDs using a local browser-copied GraphQL cURL file without storing credentials in git.
+name: network-capture
+description: Capture browser-visible data by replaying public APIs or Network-copied requests, with built-in workflows for Bilibili subtitles and X posts. Use when Codex needs to extract Bilibili subtitles, diagnose missing Bilibili subtitles, replay a Network-captured request, capture one X post, or capture a small batch of X posts from URLs/IDs using a local browser-copied GraphQL cURL file without storing credentials in git.
 ---
 
-# Bilibili Subtitles and X Post Capture
+# Network Capture
 
 ## Overview
 
-Use the bundled scripts to resolve Bilibili video subtitles or replay an X browser GraphQL request for posts visible to the user's logged-in session.
+Use the bundled scripts to capture data that is already visible to the user's browser session. Current providers cover Bilibili video subtitles and X posts.
 
 Do not store Bilibili or X login cookies in tracked files. Use `.local/` files or temporary environment variables only.
 

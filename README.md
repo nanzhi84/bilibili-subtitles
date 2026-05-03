@@ -1,6 +1,6 @@
-# bilibili-subtitles
+# network-capture
 
-Codex Skill for fetching subtitles from Bilibili video pages and capturing X posts that are visible in a logged-in browser session.
+Codex Skill for capturing browser-visible data by replaying public APIs or Network-copied requests.
 
 For Bilibili, it resolves a BV id, queries the web player subtitle metadata, downloads subtitle JSON, and exports subtitles as `json`, `srt`, `vtt`, or `txt`. For X, it replays a browser-copied GraphQL cURL request and writes normalized post data for one post or a small batch.
 
@@ -9,25 +9,25 @@ For Bilibili, it resolves a BV id, queries the web player subtitle metadata, dow
 Clone this repository into your Codex skills directory:
 
 ```bash
-git clone <repo-url> ~/.codex/skills/bilibili-subtitles
+git clone <repo-url> ~/.codex/skills/network-capture
 ```
 
 On Windows PowerShell:
 
 ```powershell
-git clone <repo-url> $env:USERPROFILE\.codex\skills\bilibili-subtitles
+git clone <repo-url> $env:USERPROFILE\.codex\skills\network-capture
 ```
 
 Then invoke it in Codex with:
 
 ```text
-Use $bilibili-subtitles to fetch subtitles from https://www.bilibili.com/video/BV1KdoGBXENw/
+Use $network-capture to fetch subtitles from https://www.bilibili.com/video/BV1KdoGBXENw/
 ```
 
 Or:
 
 ```text
-Use $bilibili-subtitles to capture these X post URLs from .local/x-targets.txt.
+Use $network-capture to capture these X post URLs from .local/x-targets.txt.
 ```
 
 ## Bilibili Usage
