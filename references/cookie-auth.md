@@ -1,4 +1,4 @@
-# Cookie Authentication
+# Local Browser Credentials
 
 Use a Bilibili Cookie only when the player API reports `need_login_subtitle` or when the browser shows subtitles but anonymous API calls do not.
 
@@ -54,3 +54,15 @@ Option B: Network request
 ## Revocation
 
 If a Cookie was exposed in a shared channel, log out from Bilibili sessions or rotate the session from account security settings before sharing the repository.
+
+## X cURL Requests
+
+For X post capture, prefer saving the full `TweetResultByRestId` request copied from DevTools:
+
+```text
+.local/x-request.curl
+```
+
+Use Network > Fetch/XHR, search for the post id, and copy the GraphQL request whose URL contains `TweetResultByRestId`. `TweetDetail` is useful for conversation context, but the single-post script expects `TweetResultByRestId` as the default template.
+
+Do not commit copied X requests. They usually contain `auth_token`, `ct0`, `authorization`, and CSRF headers.

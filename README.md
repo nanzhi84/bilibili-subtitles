@@ -1,8 +1,8 @@
 # bilibili-subtitles
 
-Codex Skill for fetching subtitles from Bilibili video pages. It resolves a BV id, queries the Bilibili web player subtitle metadata, downloads subtitle JSON, and exports subtitles as `json`, `srt`, `vtt`, or `txt`.
+Codex Skill for fetching subtitles from Bilibili video pages and capturing X posts that are visible in a logged-in browser session.
 
-This Skill is useful when a video shows subtitles in the Bilibili player but the subtitle file needs to be saved locally for search, editing, translation, or archival work.
+For Bilibili, it resolves a BV id, queries the web player subtitle metadata, downloads subtitle JSON, and exports subtitles as `json`, `srt`, `vtt`, or `txt`. For X, it replays a browser-copied GraphQL cURL request and writes normalized post data for one post or a small batch.
 
 ## Install
 
@@ -24,7 +24,13 @@ Then invoke it in Codex with:
 Use $bilibili-subtitles to fetch subtitles from https://www.bilibili.com/video/BV1KdoGBXENw/
 ```
 
-## Direct Script Usage
+Or:
+
+```text
+Use $bilibili-subtitles to capture these X post URLs from .local/x-targets.txt.
+```
+
+## Bilibili Usage
 
 List subtitles for a video:
 
@@ -85,11 +91,61 @@ python scripts/bilibili_subtitles.py BV1KdoGBXENw --cookie-file .local/bilibili-
 
 More detail is in `references/cookie-auth.md`.
 
+## X Post Capture
+
+X's official API uses `api.x.com/2/tweets/:id` with developer credentials. This Skill instead supports the browser Network workflow: copy a logged-in `TweetResultByRestId` GraphQL request as cURL, save it locally, and replay it for post URLs or ids that the same account can already view.
+
+Save the copied cURL request here:
+
+```text
+.local/x-request.curl
+```
+
+The best template request usually looks like:
+
+```text
+https://x.com/i/api/graphql/<query-id>/TweetResultByRestId?variables=...
+```
+
+Capture one post:
+
+```bash
+python scripts/x_post_capture.py "https://x.com/Morris_LT/status/2050730654829346866" --curl-file .local/x-request.curl
+```
+
+Capture a small batch:
+
+```bash
+python scripts/x_post_capture.py --input-file .local/x-targets.txt --curl-file .local/x-request.curl --sleep 1.5
+```
+
+`.local/x-targets.txt` should contain one post URL or numeric post id per line:
+
+```text
+https://x.com/Morris_LT/status/2050730654829346866
+2050730654829346866
+```
+
+The script de-duplicates ids, rewrites the `variables.tweetId` value in the copied request, updates the `referer`, and writes each post under `outputs/x/<post-id>/`.
+
+Outputs:
+
+- `raw.json`: original GraphQL response.
+- `post.json`: normalized post, author, metrics, links, and media.
+- `post.md`: readable export.
+- `media.json`: media URL list.
+- `summary.json`: batch status.
+
+For 50-100 posts, keep a nonzero `--sleep` value. If the request expires or X returns authentication errors, refresh the target page and replace `.local/x-request.curl` with a new copied request.
+
+Do not commit `.local/x-request.curl`. It contains login tokens such as `auth_token` and `ct0`.
+
 ## Files
 
 - `SKILL.md`: Codex Skill instructions.
 - `scripts/bilibili_subtitles.py`: subtitle resolver, downloader, and exporter.
-- `references/cookie-auth.md`: cookie handling guide.
+- `scripts/x_post_capture.py`: X GraphQL cURL replay and post exporter.
+- `references/cookie-auth.md`: credential handling guide.
 - `agents/openai.yaml`: Codex UI metadata.
 
 ## Remote Push

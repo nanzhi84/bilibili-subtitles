@@ -1,4 +1,4 @@
 interface:
-  display_name: "Bilibili Subtitles"
-  short_description: "Fetch Bilibili video subtitles"
-  default_prompt: "Use $bilibili-subtitles to fetch subtitles from a Bilibili video URL."
+  display_name: "Bilibili and X Capture"
+  short_description: "Fetch Bilibili subtitles and X posts"
+  default_prompt: "Use $bilibili-subtitles to fetch subtitles or capture X posts from browser-visible Network data."

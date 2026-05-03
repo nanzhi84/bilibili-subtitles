@@ -1,17 +1,17 @@
 ---
 name: bilibili-subtitles
-description: Fetch Bilibili video subtitles from public or logged-in web player APIs and export them as JSON, SRT, VTT, or TXT. Use when Codex needs to extract subtitles for a Bilibili BV/video URL, diagnose missing Bilibili subtitles, reproduce a Network-captured subtitle request, or guide a user through providing a temporary Bilibili Cookie without storing credentials in git.
+description: Fetch Bilibili video subtitles and capture X posts from browser-visible Network data. Use when Codex needs to extract subtitles for a Bilibili BV/video URL, diagnose missing Bilibili subtitles, replay a Network-captured Bilibili or X request, capture one X post, or capture a small batch of X posts from URLs/IDs using a local browser-copied GraphQL cURL file without storing credentials in git.
 ---
 
-# Bilibili Subtitles
+# Bilibili Subtitles and X Post Capture
 
 ## Overview
 
-Use the bundled script to resolve a Bilibili video URL or BV id, query the web player subtitle metadata, download subtitle JSON, and export usable subtitle files.
+Use the bundled scripts to resolve Bilibili video subtitles or replay an X browser GraphQL request for posts visible to the user's logged-in session.
 
-Do not store Bilibili login cookies in this skill repository. Use a temporary environment variable or an ignored local file when a video requires login.
+Do not store Bilibili or X login cookies in tracked files. Use `.local/` files or temporary environment variables only.
 
-## Workflow
+## Bilibili Workflow
 
 1. Resolve the video:
    - Accept a full Bilibili video URL or a BV id.
@@ -65,7 +65,49 @@ BILIBILI_COOKIE='SESSDATA=...; DedeUserID=...' python scripts/bilibili_subtitles
 - If a subtitle URL fails, rerun metadata fetching instead of reusing an old `auth_key`; subtitle URLs are temporary.
 - If Bilibili changes the API shape, compare with current browser Network traffic and update only the script, keeping the Skill instructions stable.
 
+## X Workflow
+
+1. Ask the user for an X post URL and a browser-copied GraphQL cURL request when logged-in access is needed.
+   - Prefer `TweetResultByRestId` for single-post and small-batch capture.
+   - Use `TweetDetail` only when conversation context or replies are needed.
+   - Ignore `user_flow`; it is usually login or onboarding traffic.
+
+2. Save the cURL in an ignored local file:
+
+```text
+.local/x-request.curl
+```
+
+3. Capture one post:
+
+```bash
+python scripts/x_post_capture.py "https://x.com/Morris_LT/status/2050730654829346866" --curl-file .local/x-request.curl
+```
+
+4. Capture a small batch:
+
+```bash
+python scripts/x_post_capture.py --input-file .local/x-targets.txt --curl-file .local/x-request.curl --sleep 1.5
+```
+
+Use one URL or numeric post id per line in `.local/x-targets.txt`. For batches around 50-100 posts, keep a nonzero delay and expect occasional failures when X expires session or request metadata.
+
+5. Review outputs:
+   - `raw.json`: original GraphQL response.
+   - `post.json`: normalized post fields.
+   - `post.md`: readable post export.
+   - `media.json`: media URL list.
+   - `summary.json`: batch status.
+
+## X Failure Handling
+
+- If the response is not JSON, the copied request may be the page navigation request instead of GraphQL.
+- If X returns authentication or CSRF errors, refresh the page and copy a new `TweetResultByRestId` cURL.
+- If some posts fail in a batch, inspect `summary.json`; rerun only failed IDs after refreshing `.local/x-request.curl`.
+- Do not invent missing business logic for protected, deleted, age-gated, or region-limited posts; report that the current account cannot read them.
+
 ## Resources
 
 - `scripts/bilibili_subtitles.py`: resolver, subtitle metadata fetcher, downloader, and exporter.
-- `references/cookie-auth.md`: safe ways to obtain and pass a Bilibili Cookie.
+- `scripts/x_post_capture.py`: X GraphQL cURL replay, single-post capture, and small-batch capture.
+- `references/cookie-auth.md`: safe ways to obtain and pass local browser credentials.

@@ -2,6 +2,7 @@
 outputs/
 .env
 .env.*
+*.curl
 *.log
 
 __pycache__/
