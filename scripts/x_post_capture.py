@@ -19,7 +19,7 @@ from typing import Any
 
 
 DEFAULT_CURL_FILE = ".local/x-request.curl"
-DEFAULT_OUTPUT_DIR = "outputs/x"
+DEFAULT_OUTPUT_DIR = "download/x"
 DEFAULT_SLEEP_SECONDS = 1.0
 REQUEST_TIMEOUT_SECONDS = 30
 SUPPORTED_TRANSPORTS = ("curl", "urllib")

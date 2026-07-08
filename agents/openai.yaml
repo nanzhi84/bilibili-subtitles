@@ -1,4 +1,4 @@
 interface:
   display_name: "Network Capture"
   short_description: "Capture browser-visible data"
-  default_prompt: "Use $network-capture to fetch Bilibili subtitles or capture X posts from browser-visible Network data."
+  default_prompt: "Use $network-capture to fetch Bilibili subtitles, capture X posts, or guide me to copy the right Douyin Network row before exporting video/script data."

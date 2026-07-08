@@ -21,6 +21,7 @@ PLAYER_APIS = (
     "https://api.bilibili.com/x/player/v2",
 )
 DEFAULT_FORMATS = ("json", "srt", "vtt", "txt")
+DEFAULT_OUTPUT_DIR = "download/bilibili"
 USER_AGENT = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
@@ -333,7 +334,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("video", help="Bilibili BV id or video URL")
     parser.add_argument("--cookie", help="Raw Cookie header value. Prefer --cookie-file.")
     parser.add_argument("--cookie-file", help="File containing Cookie, cURL, or cookie table rows")
-    parser.add_argument("--output-dir", default="outputs", help="Output root directory")
+    parser.add_argument("--output-dir", default=DEFAULT_OUTPUT_DIR, help="Output root directory")
     parser.add_argument("--page", type=int, default=1, help="1-based page number")
     parser.add_argument("--all-pages", action="store_true", help="Download subtitles for all pages")
     parser.add_argument("--language", action="append", help="Language code or label, repeatable")

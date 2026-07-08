@@ -66,3 +66,55 @@ For X post capture, prefer saving the full `TweetResultByRestId` request copied 
 Use Network > Fetch/XHR, search for the post id, and copy the GraphQL request whose URL contains `TweetResultByRestId`. `TweetDetail` is useful for conversation context, but the single-post script expects `TweetResultByRestId` as the default template.
 
 Do not commit copied X requests. They usually contain `auth_token`, `ct0`, `authorization`, and CSRF headers.
+
+## Douyin cURL Requests
+
+For Douyin video capture, prefer saving the full browser-copied detail API request:
+
+```text
+.local/douyin-aweme-detail.curl
+```
+
+Use Network > Fetch/XHR, open or reload the target video, and search for the numeric video id, `post`, `aweme`, or `detail`. Copy a 200 `xhr` request in this priority order:
+
+1. `post/?device_platform=webapp...` with `locate_item_id=<video-id>` on profile/modal pages.
+2. `aweme/detail/?...aweme_id=<video-id>` on direct video pages.
+3. `multi/aweme/detail/?...aweme_ids=...` as a fallback.
+
+Good targets often look like:
+
+```text
+https://www.douyin.com/aweme/v1/web/aweme/detail/?aweme_id=...
+```
+
+```text
+https://www.douyin.com/aweme/v1/web/multi/aweme/detail/?aweme_ids=...
+```
+
+Profile/modal pages may look like:
+
+```text
+https://www.douyin.com/aweme/v1/web/aweme/post/?...&locate_item_id=...
+```
+
+Check a copied request before using it:
+
+```bash
+python scripts/douyin_video_capture.py --inspect-curl --curl-file .local/douyin-aweme-detail.curl
+```
+
+If you only have a Cookie, save it in an ignored local file:
+
+```text
+.local/douyin-cookie.txt
+```
+
+That file can contain either a `Cookie:` header line or raw semicolon-separated cookie values:
+
+```text
+Cookie: ttwid=...; passport_csrf_token=...; sessionid=...
+```
+
+However, a Cookie alone is often not enough for Douyin because web requests can include short-lived or signed parameters such as `a_bogus`, `msToken`, `verifyFp`, and `webid`. If a cookie-only or rewritten request fails, refresh the page and copy a fresh Fetch/XHR cURL for the video the account can already view.
+
+Do not commit copied Douyin requests. They may contain login cookies, CSRF tokens, device identifiers, and signed request parameters.
